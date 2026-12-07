@@ -47,7 +47,7 @@ Whatever you choose, tell us what would change on real photos.
 ## Get started
 
 ```bash
-python data/generate.py --me your.email@example.com   # use the email your invitation was sent to
+python data/generate.py --me khade8404@gmail.com   # use the email your invitation was sent to
 pip install -r requirements.txt
 python -m pytest            # the sample tests: they fail until you write your code
 ```
