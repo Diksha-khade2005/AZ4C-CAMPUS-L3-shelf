@@ -132,7 +132,7 @@ pip install ultralytics
 **Step 2: Generate the dataset**
 
 ```bash
-python data/generate.py --me kirang3104@gmail.com
+python data/generate.py --me khade8404@gmail.com
 ```
 
 This generates 300 synthetic shelf images with product and gap labels.
