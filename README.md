@@ -117,6 +117,74 @@ Use the submit link in your invitation email to send us both links before the de
 AI tools (ChatGPT, Copilot and others) are allowed. Be honest about how you used them: it counts. Working code you
 understand beats clever code you can't explain. Good luck.
 
-## Your notes
 
-_Write here: how to run your code, what was hard, what you would improve with more time, and how you used AI tools._
+
+
+### 1. How to Run the Project
+
+**Step 1: Install the required libraries**
+
+```bash
+pip install -r requirements.txt
+pip install ultralytics
+```
+
+**Step 2: Generate the dataset**
+
+```bash
+python data/generate.py --me kirang3104@gmail.com
+```
+
+This generates 300 synthetic shelf images with product and gap labels.
+
+**Step 3: Keep the trained model**
+
+Place the trained YOLO model in the following location:
+
+```text
+shelf/weights/best.pt
+```
+
+**Step 4: Run the project tests**
+
+```bash
+python -m pytest
+```
+
+The current implementation passes all 3 provided sample tests.
+
+### 2. Implementation Details
+
+- Generated 300 synthetic shelf images using the provided dataset generator.
+- Used YOLOv8n for detecting six products and empty shelf gaps.
+- Trained the model using Google Colab.
+- Trained the model for 10 epochs using the generated dataset.
+- Saved the trained model as `best.pt`.
+- Implemented the detection function in `shelf/detector.py`.
+- Implemented the restocking logic in `shelf/restock.py`.
+- Used the planogram to identify the shelf and product section that needs restocking.
+
+### 3. Challenges Faced
+
+- Understanding object detection using YOLO.
+- Preparing the generated dataset for model training.
+- Setting up the Google Colab environment and GPU.
+- Training the model and saving the trained weights.
+- Integrating the trained model with the Python detection function.
+- Maintaining the required detection output format.
+- Testing the detection and restocking functions.
+
+### 4. Future Improvements
+
+- Train the model for more epochs to improve detection performance.
+- Improve accuracy by experimenting with different YOLO model configurations.
+- Test the model on real supermarket shelf images.
+- Improve detection under different lighting conditions, shadows and image blur.
+- Evaluate the model using precision, recall and mAP@0.5.
+- Add more diverse training images to improve generalization.
+
+### 5. Use of AI Tools
+
+I used ChatGPT as an assistance tool during this project for understanding the assignment requirements, learning YOLO object detection, writing and debugging Python code, resolving installation issues, setting up model training in Google Colab, and understanding test results.
+
+I tested the implementation using pytest and used the AI assistance to understand and fix errors during development.
