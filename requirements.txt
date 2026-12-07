@@ -1,3 +1,4 @@
 numpy
 Pillow
 pytest
+ultralytics>=8.3,<9
